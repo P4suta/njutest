@@ -27,7 +27,7 @@ defaults:
 jobs:
   release:
     name: cut the tag
-    if: ${{ github.repository_owner == 'P4suta' }}
+    if: ${{ github.repository_id == '1368142235' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: release-plz
@@ -60,7 +60,7 @@ jobs:
     name: keep the release pull request
     # After `release`, so a release pull request is never opened for a version being tagged in the same run.
     needs: release
-    if: ${{ always() && github.repository_owner == 'P4suta' }}
+    if: ${{ always() && github.repository_id == '1368142235' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: release-plz
