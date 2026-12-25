@@ -988,33 +988,12 @@ fn a_check_that_outlives_its_budget_is_stopped_with_everything_it_started() {
            ( trap '' TERM; exec sleep 600 ) & printf '%s\\n' $! > \"$TURNS/sleeper\"; wait; \
          fi",
     );
-    let mut command = isolated(env!("CARGO_BIN_EXE_xtask"));
-    command
-        .arg("pre-push")
-        .current_dir(repository.directory.path())
-        .env("PATH", &repository.path)
-        .envs(njutest_devkit::paths::temporary_directory(
-            repository.scratch.path(),
-        ))
-        .env(
-            "NJUTEST_PRE_PUSH_CACHE",
-            repository.scratch.path().join("cache"),
-        )
-        .env("NJUTEST_SLOT_DIR", &repository.slots)
-        .env_remove("NJUTEST_SLOT_HELD")
-        .env("CALLS", repository.scratch.path().join("calls"))
-        .env("TURNS", &repository.turns)
-        .env("NJUTEST_PUSH_BUDGET_SECONDS", "2")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    let mut child = SupervisedChild::launch(&mut command).expect("the pre-push gate");
-    child
-        .take_stdin()
-        .expect("the gate's stdin")
-        .write_all(update(&repository.head, &"0".repeat(40), "\n").as_bytes())
-        .expect("a ref update");
-    let output = child.wait_with_output().expect("the gate's answer");
+    let budget: [(&str, &std::ffi::OsStr); 1] = [("NJUTEST_PUSH_BUDGET_SECONDS", "2".as_ref())];
+    let output = repository.push_with(
+        repository.directory.path(),
+        &update(&repository.head, &"0".repeat(40), "\n"),
+        &budget,
+    );
     assert_eq!(
         output.status.code(),
         Some(124),
