@@ -84,7 +84,7 @@ A page that neither side notices is one a reader of the book cannot reach.
 `codeql.yml`, `dependency-review.yml`, and `scorecard.yml` answer about the supply chain rather than about this code: what a query finds in it, what a change adds to the graph below it, and what the posture of the repository looks like from outside.
 `cargo deny` and `cargo audit` check the existing graph on pull requests and merge groups; dependency review checks the pull-request difference.
 Secret scanning, push protection, Dependabot security alerts, and private vulnerability reporting are repository settings rather than workflows, and are on.
-Renovate opens dependency and security-fix pull requests from the shared P4suta configuration.
+Renovate opens dependency and security-fix pull requests from the shared 34dipity configuration.
 
 Every workflow declares `shell: bash` as its default, which GitHub runs as `bash -e -o pipefail` on each of the three platforms, and no step or composite action names another shell (`cargo test -p xtask --test workflows`).
 Without that default a Linux or macOS step runs in `bash -e`, where `njutest verify | tee out` has the status of `tee`, and a Windows step runs in PowerShell, which goes on past a native command that failed.
@@ -148,7 +148,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: llvm-tools
-      - uses: P4suta/njutest/.github/actions/rust-mutants@main
+      - uses: 34dipity/njutest/.github/actions/rust-mutants@main
         with:
           args: --locked
 ```
