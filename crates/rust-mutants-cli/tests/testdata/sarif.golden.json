@@ -7,7 +7,7 @@
         "driver": {
           "name": "rust-mutants",
           "version": "0.1.0",
-          "informationUri": "https://github.com/P4suta/njutest",
+          "informationUri": "https://github.com/34dipity/njutest",
           "rules": [
             {
               "id": "gt-to-ge",
