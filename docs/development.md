@@ -412,7 +412,7 @@ The gate's tree has a lane of its own, taken whatever `NJUTEST_SLOT_HELD` says, 
 The work a lane admits runs in a process group of its own; `SIGINT`, `SIGTERM` and `SIGHUP` stop that whole group before the holder ends, and a bound stops it with `SIGTERM`, then `SIGKILL` after five seconds.
 
 Native filesystem subscriptions are retained before the first lane observation.
-On macOS they use the pinned notify kqueue backend so each external producer write can wake a reader while the log descriptor remains open.
+On macOS they use the FSEvents backend of the pinned `notify`, which needs no file descriptor for each observed file.
 Other platforms retain their native recommended backend.
 Resource changes coalesce into a retained wake, while observation failures and counted-event overflow remain sticky refusals.
 Waiting uses the original semantic deadline and never a polling interval.
