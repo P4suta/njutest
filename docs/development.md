@@ -448,6 +448,8 @@ A test that needs a project tree takes `njutest_devkit::paths::Project`, whose r
 
 **The machine has to let a new executable run.** macOS evaluates every newly written executable before its first run, and under the load several sessions make that cost seconds per file — see [the limitation](limitations.md#on-macos-measure-what-an-execution-costs-before-measuring-anything-else).
 Every relinked test binary, fixture build, and mutant pays it.
+A test that needs a program at another path starts a copy of it, never a hard link to a program that other tests run.
+On December 26, 2026, one such link made each program start on this Mac wait up to 41 seconds, and 14 tests of the same suite ran past their minute.
 Switch the applications that start the sessions on under System Settings → Privacy & Security → Developer Tools; on the development machine that is the terminal and the multiplexer running in it.
 
 ## Test harness
