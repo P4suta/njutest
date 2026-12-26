@@ -167,19 +167,26 @@ fn a_run_inside_a_held_lane_does_not_wait_for_itself() {
     );
 }
 
+/// Waits until the lane's record names the group that `leader` leads, which is where the next run looks for it.
+fn recorded(machine: &Machine, leader: &str) {
+    let record = machine.slots.path().join("heavy.holder");
+    let group = format!("group={leader} ");
+    assert!(
+        until(Duration::from_secs(60), || {
+            std::fs::read_to_string(&record).is_ok_and(|text| text.contains(&group))
+        }),
+        "the holder never recorded the work it started"
+    );
+}
+
 /// Kills the run `holder` outright once the work it started is recorded, and says which process that work is.
 fn orphan_the_work(machine: &Machine, holder: &mut SupervisedChild) -> String {
     assert!(
         until(Duration::from_secs(60), || machine.marker("inside")),
         "the holder never started"
     );
-    let record = machine.slots.path().join("heavy.holder");
-    assert!(
-        until(Duration::from_secs(60), || {
-            std::fs::read_to_string(&record).is_ok_and(|text| text.contains("group="))
-        }),
-        "the holder never recorded the work it started"
-    );
+    let work = written(machine, "work");
+    recorded(machine, &work);
     let pid = holder.id().expect("a live holder").to_string();
     let killed = Command::new("kill")
         .args(["-KILL", &pid])
@@ -187,10 +194,7 @@ fn orphan_the_work(machine: &Machine, holder: &mut SupervisedChild) -> String {
         .expect("kill");
     assert!(killed.success(), "the holder could not be killed");
     holder.wait().expect("the killed holder is reaped");
-    std::fs::read_to_string(machine.turns.path().join("work"))
-        .expect("the work said who it is")
-        .trim()
-        .to_owned()
+    work
 }
 
 /// A run whose command succeeds only if the process `work` is gone by the time it runs.
@@ -437,6 +441,7 @@ fn a_member_that_outlives_its_leader_is_ended_before_the_next_run_goes_in() {
         "the holder and its member never started"
     );
     let member = written(&machine, "member");
+    recorded(&machine, &written(&machine, "work"));
     kill_outright(&holder.id().expect("a live holder").to_string());
     holder.wait().expect("the killed holder is reaped");
     let mut next = after_it(&machine, &member);
@@ -464,6 +469,8 @@ fn a_group_started_inside_the_held_lane_is_ended_with_the_holder_s_own() {
     );
     let nested = written(&machine, "nested");
     let outer = written(&machine, "outer");
+    recorded(&machine, &outer);
+    recorded(&machine, &nested);
     kill_outright(&holder.id().expect("a live holder").to_string());
     holder.wait().expect("the killed holder is reaped");
     kill_outright(&format!("-{outer}"));
