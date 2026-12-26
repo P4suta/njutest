@@ -5,7 +5,7 @@
 Please do not open a public issue for security problems.
 
 Report vulnerabilities privately through GitHub:
-<https://github.com/P4suta/njutest/security/advisories/new>
+<https://github.com/34dipity/njutest/security/advisories/new>
 
 Include the affected version or commit, reproduction steps, and the impact
 you observed. You will get an acknowledgement within a week; fixes are

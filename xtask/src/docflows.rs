@@ -62,7 +62,7 @@ impl crate::error::Coded for DocflowsError {
 }
 
 /// The prefixes by which a page names this repository's own actions and reusable workflows.
-const OWN: [&str; 2] = ["<owner>/njutest/.github/", "P4suta/njutest/.github/"];
+const OWN: [&str; 2] = ["<owner>/njutest/.github/", "34dipity/njutest/.github/"];
 
 /// Every `yaml` fence of every markdown page under `root`'s documentation and its README.
 ///

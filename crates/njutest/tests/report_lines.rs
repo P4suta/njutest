@@ -435,6 +435,16 @@ fn every_drawing_states_the_evidence_a_fault_gave_about_a_survivor() {
 }
 
 #[test]
+fn the_sarif_tool_links_the_repository_the_package_names() {
+    let sarif = njutest::report::sarif::document(&report()).expect("the checked report draws");
+    assert_eq!(
+        sarif["runs"][0]["tool"]["driver"]["informationUri"],
+        env!("CARGO_PKG_REPOSITORY"),
+        "a reader of a finding opens the repository of this package"
+    );
+}
+
+#[test]
 fn the_junit_evidence_names_which_run_failed_and_the_target_that_told_them_apart() {
     for failed in njutest::report::faults::Failed::ALL {
         let report = report_varying(&|source| source.beside[0].failed = failed);

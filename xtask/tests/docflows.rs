@@ -52,6 +52,15 @@ fn this_repository_s_actions_are_linted_as_the_actions_this_commit_ships() {
 }
 
 #[test]
+fn an_action_under_the_current_account_is_the_action_this_commit_ships() {
+    assert_eq!(
+        shaped("- uses: 34dipity/njutest/.github/actions/njutest@v0.1.0\n"),
+        shaped("- uses: <owner>/njutest/.github/actions/njutest@v0.1.0\n"),
+        "both spellings name this repository's own action"
+    );
+}
+
+#[test]
 fn a_workflow_that_names_its_trigger_keeps_it() {
     let workflow = shaped("name: x\non:\n  pull_request:\njobs: {}\n");
     assert!(
@@ -74,8 +83,8 @@ fn a_documented_action_this_repository_does_not_ship_is_refused_by_name() {
     std::fs::write(root.path().join("README.md"), "").expect("readme");
     std::fs::write(
         root.path().join("docs/page.md"),
-        "# Page\n\n```yaml\n- uses: P4suta/njutest/.github/actions/shipped@main\n- uses: \
-         P4suta/njutest/.github/actions/missing@main\n```\n",
+        "# Page\n\n```yaml\n- uses: 34dipity/njutest/.github/actions/shipped@main\n- uses: \
+         34dipity/njutest/.github/actions/missing@main\n```\n",
     )
     .expect("page");
     let refused = xtask::docflows::check(root.path(), std::ffi::OsStr::new("actionlint"));

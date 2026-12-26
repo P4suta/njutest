@@ -18,5 +18,5 @@ build-dir = "../target/book"
 create-missing = false
 
 [output.html]
-git-repository-url = "https://github.com/yasunobu/njutest"
-edit-url-template = "https://github.com/yasunobu/njutest/edit/main/docs/{path}"
+git-repository-url = "https://github.com/34dipity/njutest"
+edit-url-template = "https://github.com/34dipity/njutest/edit/main/docs/{path}"

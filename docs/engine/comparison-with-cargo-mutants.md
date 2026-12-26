@@ -20,9 +20,9 @@ cargo-mutants writes one mutation into a copy of the tree, builds it, runs the t
 rust-mutants writes every selected compilable mutation into one copy, each dormant behind a guard,
 builds that once, and activates one mutant per test process through an environment variable — the mutant schemata of the family this engine belongs to ([ocaml-mutants], [gleam-mutants], [go-mutants]).
 
-[ocaml-mutants]: https://github.com/P4suta/ocaml-mutants
-[gleam-mutants]: https://github.com/P4suta/gleam-mutants
-[go-mutants]: https://github.com/P4suta/go-mutants
+[ocaml-mutants]: https://github.com/34dipity/ocaml-mutants
+[gleam-mutants]: https://github.com/34dipity/smolmut
+[go-mutants]: https://github.com/34dipity/go-mutants
 
 That is why the compiler is asked once instead of once per mutant, why a mutant has a stable identity that survives an unrelated edit, and why a run can route a mutant to the targets that reached it without rebuilding anything.
 It is also why this engine has to be careful in ways cargo-mutants does not:

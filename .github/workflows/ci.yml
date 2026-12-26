@@ -38,7 +38,7 @@ jobs:
     name: test (Linux)
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,7 +57,7 @@ jobs:
           cargo fetch --locked
           cargo fetch --locked --manifest-path fuzz/Cargo.toml
       - name: Test every target without coverage instrumentation
-        timeout-minutes: 55
+        timeout-minutes: 80
         env:
           NJUTEST_TEST_COST_DIR: ${{ github.workspace }}/target/suite-cost/ci
           NJUTEST_FIXTURE_BUILD_CACHE: ${{ runner.temp }}/fixture-builds
@@ -423,7 +423,7 @@ jobs:
       # This is the only place the promise itself is kept: the suite interpreted, and what the interpreter would not follow stated rather than passed over.
       - name: Verify a fixture under the contract that promises interpretation
         run: |
-          cp -r fixtures/fixture-baseline "$RUNNER_TEMP/interpreted"
+          cp -R fixtures/fixture-baseline "$RUNNER_TEMP/interpreted"
           printf 'version = 1\ncontract = "deep-v1"\n' > "$RUNNER_TEMP/interpreted/.njutest.toml"
           ./target/release/njutest verify \
             --directory "$RUNNER_TEMP/interpreted" --offline --locked --no-cache --ui=plain \

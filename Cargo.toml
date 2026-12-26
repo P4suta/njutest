@@ -13,8 +13,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.98"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/P4suta/njutest"
-homepage = "https://github.com/P4suta/njutest"
+repository = "https://github.com/34dipity/njutest"
+homepage = "https://github.com/34dipity/njutest"
 authors = ["njutest contributors"]
 readme = "README.md"
 
@@ -177,7 +177,7 @@ walkdir = "2.5"
 cargo_metadata = "0.23"
 similar = { version = "3.2", default-features = false, features = ["text"] }
 # The sealed host: exact pins, because the compiled code, the fuel each operator costs, and the traps it raises are part of every transcript digest.
-wasmtime = { version = "=48.0.7", default-features = false, features = [
+wasmtime = { version = "=48.0.12", default-features = false, features = [
   "cache",
   "cranelift",
   "runtime",

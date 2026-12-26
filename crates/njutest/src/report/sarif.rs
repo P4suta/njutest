@@ -20,7 +20,7 @@ pub fn document(report: &Report) -> Result<serde_json::Value, super::CountError>
             "tool": { "driver": {
                 "name": "njutest",
                 "version": report.tool.njutest,
-                "informationUri": "https://github.com/P4suta/njutest",
+                "informationUri": env!("CARGO_PKG_REPOSITORY"),
                 "rules": rules(&conclusion),
             }},
             "automationDetails": { "id": report.run_id },
