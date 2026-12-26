@@ -412,10 +412,18 @@ fn a_run_that_died_while_it_waited_holds_no_place_in_the_line() {
 
 /// The id `name` wrote into the turns directory.
 fn written(machine: &Machine, name: &str) -> String {
-    std::fs::read_to_string(machine.turns.path().join(name))
-        .expect("the run wrote its id")
-        .trim()
-        .to_owned()
+    let path = machine.turns.path().join(name);
+    let mut line = String::new();
+    assert!(
+        until(Duration::from_secs(60), || {
+            if machine.marker(name) {
+                line = std::fs::read_to_string(&path).expect("the run wrote its id");
+            }
+            line.ends_with('\n')
+        }),
+        "{name} never held a whole line"
+    );
+    line.trim().to_owned()
 }
 
 /// Kills `pid`, or the group it leads when given as `-pid`, outright.
@@ -436,9 +444,8 @@ fn a_member_that_outlives_its_leader_is_ended_before_the_next_run_goes_in() {
         UNTIL_GO.replace('\'', "'\\''")
     ));
     assert!(
-        until(Duration::from_secs(60), || machine.marker("inside")
-            && machine.marker("member")),
-        "the holder and its member never started"
+        until(Duration::from_secs(60), || machine.marker("inside")),
+        "the holder never started"
     );
     let member = written(&machine, "member");
     recorded(&machine, &written(&machine, "work"));
