@@ -3007,12 +3007,7 @@ mod tests {
         std::fs::create_dir_all(&directory).expect("a directory past the limit");
         let program = directory.join(format!("long{}", std::env::consts::EXE_SUFFIX));
         let fixture = std::env::current_exe().expect("the actual compiled test fixture");
-        match std::fs::hard_link(&fixture, &program) {
-            Ok(()) => {}
-            Err(_another_volume) => {
-                std::fs::copy(&fixture, &program).expect("a copy of the fixture");
-            }
-        }
+        std::fs::copy(&fixture, &program).expect("a copy of the fixture");
         let length = program.as_os_str().len();
         let spec = Spec::new(
             [
